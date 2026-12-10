@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
 
 {% block title %}{{ variety.name }} — Culinary Datasheet | Chefs Garden Fiji{% endblock %}
+{% block og_title %}{{ variety.name }} — Chefs Garden Fiji{% endblock %}
 
 {% block content %}
 <section class="section-block" style="padding-top: 48px;">
@@ -9,33 +10,56 @@
       <a href="{% url 'catalog:home' %}#catalog" class="btn btn-outline btn-sm">
         &larr; Back to Chef's Catalog
       </a>
-      <div style="display: flex; gap: 10px;">
-        <a href="{% url 'catalog:studio_edit' variety.slug %}" class="btn btn-emerald btn-sm">
-          Edit Photo / Details in Studio
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <a href="{% url 'catalog:rate_card' %}" class="btn btn-outline btn-sm">
+          Wholesale Rate Card
         </a>
-        <a href="/admin/catalog/microgreen/{{ variety.pk }}/change/" class="btn btn-outline btn-sm">
-          Edit in Django Admin
-        </a>
+        {% if request.user.is_staff %}
+          <a href="{% url 'catalog:studio_edit' variety.slug %}" class="btn btn-emerald btn-sm">
+            Edit Photo / Details in Studio
+          </a>
+          <a href="/admin/catalog/microgreen/{{ variety.pk }}/change/" class="btn btn-outline btn-sm">
+            Edit in Django Admin
+          </a>
+        {% endif %}
       </div>
     </div>
 
     <div class="hero-grid" style="align-items: start;">
-      <!-- Left: High-Res Macro Imagery -->
+      <!-- Left: High-Res Macro Imagery & Interactive Gallery -->
       <div>
-        <div class="hero-image-frame" style="aspect-ratio: 4 / 3.5; margin-bottom: 18px;">
+        <div class="hero-image-frame" style="aspect-ratio: 4 / 3.5; margin-bottom: 14px;">
           {% if variety.primary_image %}
-            <img src="{{ variety.primary_image.url }}" alt="{{ variety.name }}" />
+            <img id="detail-main-image" src="{{ variety.primary_image.url }}" alt="{{ variety.name }}" />
           {% else %}
-            <img src="/media/site/hero-microgreens.jpg" alt="{{ variety.name }}" />
+            <img id="detail-main-image" src="/media/site/hero-microgreens.jpg" alt="{{ variety.name }}" />
           {% endif %}
         </div>
+        <p id="detail-image-caption" style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 14px; min-height: 1.2em;">
+          {{ variety.name }}{% if variety.scientific_name %} ({{ variety.scientific_name }}){% endif %}
+        </p>
 
         {% if variety.gallery_images.all %}
-          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 12px;">
+            {% if variety.primary_image %}
+              <button
+                type="button"
+                class="gallery-thumb-btn active"
+                data-src="{{ variety.primary_image.url }}"
+                data-caption="{{ variety.name }} — Primary Harvest Photo"
+              >
+                <img src="{{ variety.primary_image.url }}" alt="{{ variety.name }}" />
+              </button>
+            {% endif %}
             {% for g_img in variety.gallery_images.all %}
-              <div style="border-radius: 10px; overflow: hidden; border: 1px solid var(--border-subtle); aspect-ratio: 1;">
-                <img src="{{ g_img.image.url }}" alt="{{ g_img.caption|default:variety.name }}" style="width:100%;height:100%;object-fit:cover;" />
-              </div>
+              <button
+                type="button"
+                class="gallery-thumb-btn"
+                data-src="{{ g_img.image.url }}"
+                data-caption="{{ g_img.caption|default:variety.name }}"
+              >
+                <img src="{{ g_img.image.url }}" alt="{{ g_img.caption|default:variety.name }}" />
+              </button>
             {% endfor %}
           </div>
         {% endif %}
@@ -134,13 +158,98 @@
           </div>
         </div>
 
-        <div style="display: flex; gap: 14px; flex-wrap: wrap;">
-          <a href="{% url 'catalog:home' %}?variety={{ variety.name|urlencode }}#wholesale-inquiry" class="btn btn-gold" style="flex: 1;">
-            Request Sample / Standing Quote for {{ variety.name }}
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <button
+            type="button"
+            class="btn btn-emerald js-toggle-tray"
+            data-slug="{{ variety.slug }}"
+            data-name="{{ variety.name }}"
+            data-punnet="{{ variety.price_punnet_fjd }}"
+            data-tray="{{ variety.price_tray_fjd|default:'48.00' }}"
+            style="flex: 1;"
+          >
+            + Inquiry Tray
+          </button>
+          <a href="{% url 'catalog:home' %}?variety={{ variety.name|urlencode }}#wholesale-inquiry" class="btn btn-gold" style="flex: 1.4;">
+            Request Sample / Quote
+          </a>
+          <a
+            href="https://wa.me/6799984210?text={{ 'Bula Chefs Garden Fiji! I would like to inquire about wholesale supply of '|add:variety.name|urlencode }}"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-outline"
+            style="flex: 1;"
+          >
+            WhatsApp Order
           </a>
         </div>
       </div>
     </div>
+
+    {% if related_varieties %}
+      <div style="margin-top: 68px; padding-top: 48px; border-top: 1px solid var(--border-subtle);">
+        <div class="section-header" style="margin-bottom: 28px;">
+          <div>
+            <div class="eyebrow-badge" style="margin-bottom: 10px;">Build Your Menu</div>
+            <h2 class="section-title" style="font-size: 2.1rem;">Complementary Varieties for the Pass</h2>
+          </div>
+          <a href="{% url 'catalog:home' %}#catalog" class="btn btn-outline btn-sm">View All Varieties</a>
+        </div>
+
+        <div class="related-grid">
+          {% for rel in related_varieties %}
+            <article class="variety-card">
+              <div class="card-media">
+                <a href="{% url 'catalog:variety_detail' rel.slug %}" style="display:block;width:100%;height:100%;">
+                  {% if rel.primary_image %}
+                    <img src="{{ rel.primary_image.url }}" alt="{{ rel.name }}" loading="lazy" />
+                  {% else %}
+                    <img src="/media/site/hero-microgreens.jpg" alt="{{ rel.name }}" loading="lazy" />
+                  {% endif %}
+                </a>
+                <div class="card-badges-top">
+                  <span class="status-badge status-{{ rel.availability_status }}">
+                    {{ rel.get_availability_status_display }}
+                  </span>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="card-category">{{ rel.category.name|default:"Signature Microgreen" }}</div>
+                <h3 class="card-title" style="font-size: 1.45rem;">
+                  <a href="{% url 'catalog:variety_detail' rel.slug %}">{{ rel.name }}</a>
+                </h3>
+                <p class="card-tagline" style="margin-top: 6px;">{{ rel.tagline }}</p>
+                <div class="card-pricing-row">
+                  <div class="price-tier">
+                    <span class="price-tier-label">Chef Punnet</span>
+                    <span class="price-tier-amount">${{ rel.price_punnet_fjd }} <small>FJD</small></span>
+                  </div>
+                  <div class="price-tier">
+                    <span class="price-tier-label">Live Tray</span>
+                    <span class="price-tier-amount">
+                      {% if rel.price_tray_fjd %}${{ rel.price_tray_fjd }} <small>FJD</small>{% else %}POA{% endif %}
+                    </span>
+                  </div>
+                </div>
+                <div class="card-actions">
+                  <a href="{% url 'catalog:variety_detail' rel.slug %}" class="btn btn-outline btn-sm">View Datasheet</a>
+                  <button
+                    type="button"
+                    class="btn btn-emerald btn-sm js-toggle-tray"
+                    data-slug="{{ rel.slug }}"
+                    data-name="{{ rel.name }}"
+                    data-punnet="{{ rel.price_punnet_fjd }}"
+                    data-tray="{{ rel.price_tray_fjd|default:'48.00' }}"
+                  >
+                    + Inquiry Tray
+                  </button>
+                </div>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
   </div>
 </section>
 {% endblock %}

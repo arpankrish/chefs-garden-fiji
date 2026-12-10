@@ -12,7 +12,10 @@ DEBUG = os.environ.get('DEBUG', 'True').lower() in ('true', '1', 'yes')
 
 ALLOWED_HOSTS = [
     host.strip()
-    for host in os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1,0.0.0.0,*').split(',')
+    for host in os.environ.get(
+        'ALLOWED_HOSTS',
+        'chefsgardenfiji.com,www.chefsgardenfiji.com,localhost,127.0.0.1,0.0.0.0,*'
+    ).split(',')
     if host.strip()
 ]
 
@@ -20,11 +23,12 @@ CSRF_TRUSTED_ORIGINS = [
     origin.strip()
     for origin in os.environ.get(
         'CSRF_TRUSTED_ORIGINS',
-        'http://localhost:8080,http://127.0.0.1:8080,https://*.cloudshell.dev,https://*.trycloudflare.com'
+        'https://chefsgardenfiji.com,https://www.chefsgardenfiji.com,http://localhost:8080,http://127.0.0.1:8080,https://*.cloudshell.dev,https://*.trycloudflare.com'
     ).split(',')
     if origin.strip()
 ]
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+USE_X_FORWARDED_HOST = True
 
 INSTALLED_APPS = [
     'django.contrib.admin',

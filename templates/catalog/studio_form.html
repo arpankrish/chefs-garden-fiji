@@ -30,6 +30,21 @@
 
       <form method="post" enctype="multipart/form-data">
         {% csrf_token %}
+        {% if form.non_field_errors %}
+          <div class="field-error-box">{{ form.non_field_errors }}</div>
+        {% endif %}
+        {% if form.errors %}
+          <div class="field-error-box">
+            <strong>Please review the highlighted fields below:</strong>
+            <ul style="margin: 6px 0 0 18px; font-size: 0.84rem;">
+              {% for field in form %}
+                {% if field.errors %}
+                  <li><strong>{{ field.label }}:</strong> {{ field.errors|striptags }}</li>
+                {% endif %}
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
 
         <!-- Section 1: Identity, Photo Upload & Description -->
         <h3 style="font-family: var(--font-serif); font-size: 1.5rem; color: var(--gold-light); margin-bottom: 14px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 6px;">

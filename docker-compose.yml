@@ -47,7 +47,9 @@ services:
     image: cloudflare/cloudflared:latest
     container_name: chefs_garden_cloudflared
     restart: unless-stopped
-    command: tunnel --no-autoupdate --url http://web:8000
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:-}
+    command: tunnel --no-autoupdate run
     depends_on:
       - web
 

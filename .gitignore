@@ -4,3 +4,6 @@ __pycache__/
 staticfiles/
 .venv/
 db.sqlite3
+docker-compose.override.yml
+.env.tunnel
+.env.local

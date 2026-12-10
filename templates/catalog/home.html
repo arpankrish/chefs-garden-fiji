@@ -12,7 +12,7 @@
         Living Culinary Architecture for <span>Executive Chefs.</span>
       </h1>
       <p class="hero-lead">
-        From electric-magenta Red Garnet Amaranth to sinus-clearing Wasabi Mustard and sweet Speckled Pea Tendrils—harvested at dawn in the Nadi foothills and delivered chilled to island resorts, fine-dining pass tables, and superyachts across Fiji.
+        From electric-magenta Red Garnet Amaranth to sinus-clearing Wasabi Mustard and sweet Speckled Pea Tendrils&mdash;harvested at dawn in the Nadi foothills and delivered chilled to island resorts, fine-dining pass tables, and superyachts across Fiji.
       </p>
 
       <div class="hero-cta-group">
@@ -20,11 +20,16 @@
           Explore Chef's Catalog ({{ total_varieties_count }} Varieties)
         </a>
         <a href="#wholesale-inquiry" class="btn btn-outline">
-          Request Complimentary Tasting Box
+          Request Tasting Box
         </a>
-        <a href="{% url 'catalog:studio_dashboard' %}" class="btn btn-emerald">
-          Owner Photo &amp; Product Studio
+        <a href="{% url 'catalog:rate_card' %}" class="btn btn-outline">
+          Wholesale Rate Card
         </a>
+        {% if request.user.is_staff %}
+          <a href="{% url 'catalog:studio_dashboard' %}" class="btn btn-emerald">
+            Owner Photo Studio
+          </a>
+        {% endif %}
       </div>
 
       <div class="hero-stats">
@@ -33,7 +38,7 @@
           <span>Daily Dawn Harvest &amp; Chilled Dispatch</span>
         </div>
         <div class="stat-item">
-          <strong>8–12 Days</strong>
+          <strong>8&ndash;12 Days</strong>
           <span>Peak Cold-Chain Kitchen Shelf Life</span>
         </div>
         <div class="stat-item">
@@ -55,6 +60,55 @@
   </div>
 </section>
 
+{% if featured_varieties %}
+<!-- Chef's Spotlight Strip -->
+<section id="spotlight" class="spotlight-section">
+  <div class="container">
+    <div class="spotlight-header">
+      <div>
+        <span class="eyebrow-badge" style="margin-bottom: 8px;">Pass Favorites &bull; Dawn Harvest</span>
+        <h2 class="spotlight-title">Chef's Spotlight Varieties</h2>
+      </div>
+      <a href="#catalog" class="btn btn-outline btn-sm">Jump to Full Catalog &darr;</a>
+    </div>
+
+    <div class="spotlight-grid">
+      {% for feat in featured_varieties %}
+        <article class="spotlight-card reveal-on-scroll">
+          <a href="{% url 'catalog:variety_detail' feat.slug %}" class="spotlight-thumb">
+            {% if feat.primary_image %}
+              <img src="{{ feat.primary_image.url }}" alt="{{ feat.name }}" loading="lazy" />
+            {% else %}
+              <img src="/media/site/hero-microgreens.jpg" alt="{{ feat.name }}" loading="lazy" />
+            {% endif %}
+          </a>
+          <div class="spotlight-body">
+            <div class="card-category">{{ feat.category.name|default:"Signature" }}</div>
+            <h3 class="spotlight-name">
+              <a href="{% url 'catalog:variety_detail' feat.slug %}">{{ feat.name }}</a>
+            </h3>
+            <p class="spotlight-hook">{{ feat.tagline|truncatechars:86 }}</p>
+            <div class="spotlight-meta">
+              <span class="spotlight-price">${{ feat.price_punnet_fjd }} FJD</span>
+              <button
+                type="button"
+                class="btn btn-emerald btn-sm js-toggle-tray"
+                data-slug="{{ feat.slug }}"
+                data-name="{{ feat.name }}"
+                data-punnet="{{ feat.price_punnet_fjd }}"
+                data-tray="{{ feat.price_tray_fjd|default:'48.00' }}"
+              >
+                + Inquiry Tray
+              </button>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
 <!-- Interactive Chef's Catalog -->
 <section id="catalog" class="section-block">
   <div class="container">
@@ -63,20 +117,25 @@
         <div class="eyebrow-badge">Fiji Wholesale Microgreens Catalog</div>
         <h2 class="section-title">Curated Varieties for the Pass</h2>
         <p class="section-subtitle">
-          Filter by botanical family, flavor intensity, or search by dish pairing (try <em>"Kokoda"</em>, <em>"Tuna"</em>, <em>"Duck"</em>, or <em>"Wasabi"</em>). Add varieties directly to your Wholesale Inquiry Tray.
+          Filter by botanical family, flavor intensity, or search by dish pairing. Add varieties directly to your Wholesale Inquiry Tray.
         </p>
       </div>
-      <div style="display: flex; gap: 10px; align-items: center;">
+      <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
         <span style="font-size: 0.85rem; color: var(--text-muted);">
           Showing <strong id="catalog-visible-count" style="color: var(--gold-light);">{{ varieties|length }}</strong> varieties
         </span>
-        <a href="{% url 'catalog:studio_create' %}" class="btn btn-outline btn-sm">
-          + Upload New Variety
+        <a href="{% url 'catalog:rate_card' %}" class="btn btn-outline btn-sm">
+          Printable FJD Rate Card
         </a>
+        {% if request.user.is_staff %}
+          <a href="{% url 'catalog:studio_create' %}" class="btn btn-emerald btn-sm">
+            + Upload New Variety
+          </a>
+        {% endif %}
       </div>
     </div>
 
-    <!-- Filter & Search Controls -->
+    <!-- Filter, Search & Sort Controls -->
     <div class="catalog-controls">
       <div class="filter-row">
         <div class="category-pills">
@@ -98,44 +157,71 @@
               class="search-input"
               placeholder="Search variety, flavor, or pairing (e.g. Kokoda, Tuna)..."
               value="{{ search_query }}"
+              aria-label="Search microgreens catalog"
             />
           </div>
 
           <select id="catalog-availability-select" class="filter-select" aria-label="Filter by availability">
             <option value="all">All Availability</option>
-            <option value="AVAILABLE">Ready for Daily Harvest</option>
-            <option value="GROW_TO_ORDER">Grow-to-Order</option>
-            <option value="LIMITED">Limited Weekly Batch</option>
+            {% for code, label in availability_choices %}
+              <option value="{{ code }}" {% if selected_availability == code %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
           </select>
 
           <select id="catalog-intensity-select" class="filter-select" aria-label="Filter by flavor intensity">
-            <option value="all">All Flavor Intensities</option>
-            <option value="1">1 — Delicate &amp; Subtle</option>
-            <option value="2">2 — Mild &amp; Fresh</option>
-            <option value="3">3 — Balanced &amp; Aromatic</option>
-            <option value="4">4 — Bold &amp; Earthy</option>
-            <option value="5">5 — Spicy &amp; Pungent</option>
+            <option value="all">All Intensities</option>
+            <option value="1">1 &mdash; Delicate &amp; Subtle</option>
+            <option value="2">2 &mdash; Mild &amp; Fresh</option>
+            <option value="3">3 &mdash; Balanced &amp; Aromatic</option>
+            <option value="4">4 &mdash; Bold &amp; Earthy</option>
+            <option value="5">5 &mdash; Spicy &amp; Pungent</option>
+          </select>
+
+          <select id="catalog-sort-select" class="filter-select" aria-label="Sort varieties">
+            <option value="default">Sort: Featured</option>
+            <option value="price-asc">Punnet Price: Low to High</option>
+            <option value="price-desc">Punnet Price: High to Low</option>
+            <option value="intensity-desc">Flavor: Boldest First</option>
+            <option value="grow-asc">Fastest Grow Cycle</option>
+            <option value="shelf-desc">Longest Shelf Life</option>
           </select>
         </div>
+      </div>
+
+      <div class="pairing-quick-row">
+        <span class="pairing-quick-label">Quick Dish Pairings:</span>
+        <button type="button" class="pairing-chip" data-pairing="Kokoda">Kokoda</button>
+        <button type="button" class="pairing-chip" data-pairing="Tuna">Yellowfin Tuna</button>
+        <button type="button" class="pairing-chip" data-pairing="Wagyu">Wagyu</button>
+        <button type="button" class="pairing-chip" data-pairing="Duck">Smoked Duck</button>
+        <button type="button" class="pairing-chip" data-pairing="Lobster">Lobster</button>
+        <button type="button" class="pairing-chip" data-pairing="Sashimi">Sashimi</button>
+        <button type="button" class="pairing-chip" data-pairing="Salad">Micro-Salads</button>
       </div>
     </div>
 
     <!-- Product Grid -->
-    <div class="catalog-grid">
+    <div class="catalog-grid" id="catalog-grid">
       {% for item in varieties %}
         <article
-          class="variety-card"
+          class="variety-card reveal-on-scroll"
           data-category="{{ item.category.slug|default:'uncategorized' }}"
           data-availability="{{ item.availability_status }}"
           data-intensity="{{ item.intensity_level }}"
+          data-price-punnet="{{ item.price_punnet_fjd }}"
+          data-grow-days="{{ item.grow_cycle_days }}"
+          data-shelf-life="{{ item.shelf_life_days }}"
+          data-default-order="{{ forloop.counter }}"
           data-search="{{ item.name }} {{ item.scientific_name }} {{ item.tagline }} {{ item.flavor_profile }} {{ item.culinary_pairings }} {{ item.description }}"
         >
           <div class="card-media">
-            {% if item.primary_image %}
-              <img src="{{ item.primary_image.url }}" alt="{{ item.name }}" loading="lazy" />
-            {% else %}
-              <img src="/media/site/hero-microgreens.jpg" alt="{{ item.name }}" loading="lazy" />
-            {% endif %}
+            <a href="{% url 'catalog:variety_detail' item.slug %}" style="display:block;width:100%;height:100%;">
+              {% if item.primary_image %}
+                <img src="{{ item.primary_image.url }}" alt="{{ item.name }}" loading="lazy" />
+              {% else %}
+                <img src="/media/site/hero-microgreens.jpg" alt="{{ item.name }}" loading="lazy" />
+              {% endif %}
+            </a>
 
             <div class="card-badges-top">
               <span class="status-badge status-{{ item.availability_status }}">
@@ -219,9 +305,10 @@
               <button
                 type="button"
                 class="btn btn-outline btn-sm js-open-spec-modal"
+                data-slug="{{ item.slug }}"
                 data-name="{{ item.name }}"
                 data-latin="{{ item.scientific_name }}"
-                data-category-name="{{ item.category.name }}"
+                data-category-name="{{ item.category.name|default:'Signature Microgreen' }}"
                 data-image="{% if item.primary_image %}{{ item.primary_image.url }}{% else %}/media/site/hero-microgreens.jpg{% endif %}"
                 data-description="{{ item.description }}"
                 data-flavor="{{ item.flavor_profile }}"
@@ -261,7 +348,7 @@
     <div id="catalog-empty-state" style="display: none; text-align: center; padding: 56px 20px; background: var(--bg-card); border-radius: var(--radius-lg); border: 1px solid var(--border-subtle); margin-top: 24px;">
       <h3 style="font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 8px;">No matching varieties found</h3>
       <p style="color: var(--text-muted); margin-bottom: 18px;">Try clearing your search filter or request a custom seed grow program below.</p>
-      <button type="button" class="btn btn-gold btn-sm" onclick="document.getElementById('catalog-search-input').value=''; document.querySelector('[data-filter-category=all]').click();">
+      <button type="button" id="reset-catalog-filters" class="btn btn-gold btn-sm">
         Reset Catalog Filters
       </button>
     </div>
@@ -279,36 +366,95 @@
     </div>
 
     <div class="pillars-grid">
-      <div class="pillar-card">
-        <div class="pillar-icon">&#9728;</div>
+      <div class="pillar-card reveal-on-scroll">
+        <div class="pillar-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+          </svg>
+        </div>
         <h3>Dawn Harvest &amp; Cold Chain</h3>
         <p>
-          Cut at 5:00 AM during peak turgor pressure, immediately hydro-cooled and packed with food-grade moisture pads to guarantee 8–12 days of crisp walk-in cooler life.
+          Cut at 5:00 AM during peak turgor pressure, immediately hydro-cooled and packed with food-grade moisture pads to guarantee 8&ndash;12 days of crisp walk-in cooler life.
         </p>
       </div>
 
-      <div class="pillar-card">
-        <div class="pillar-icon">&#9875;</div>
+      <div class="pillar-card reveal-on-scroll">
+        <div class="pillar-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 20c2-1 4-1 6 0s4 1 6 0 4-1 6 0"/>
+            <path d="M4 16l2-7h12l2 7"/>
+            <path d="M12 9V4m0 0l4 2m-4-2L8 6"/>
+          </svg>
+        </div>
         <h3>Island &amp; Marina Dispatch</h3>
         <p>
           Direct refrigerated delivery to Nadi, Denarau resorts, Port Denarau water-taxi &amp; ferry transfers for Mamanuca/Yasawa islands, Coral Coast, and Suva.
         </p>
       </div>
 
-      <div class="pillar-card">
-        <div class="pillar-icon">&#9883;</div>
+      <div class="pillar-card reveal-on-scroll">
+        <div class="pillar-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22V10"/>
+            <path d="M12 14c-5 0-8-3.5-8-8.5 4.8 0 8 3 8 8.5z"/>
+            <path d="M12 11c5 0 8-3.5 8-8.5-4.8 0-8 3-8 8.5z"/>
+          </svg>
+        </div>
         <h3>Custom Grow-to-Order</h3>
         <p>
           Designing a new seasonal degustation menu? Reserve dedicated 10&times;20" shelves in our climate-controlled grow room for bespoke herbs, shiso, sorrel, or edible blooms.
         </p>
       </div>
 
-      <div class="pillar-card">
-        <div class="pillar-icon">&#10003;</div>
+      <div class="pillar-card reveal-on-scroll">
+        <div class="pillar-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="7" width="18" height="11" rx="2"/>
+            <path d="M7 7V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/>
+            <path d="M9 12.5l2 2 4-4"/>
+          </svg>
+        </div>
         <h3>Live Trays or Chef Punnets</h3>
         <p>
-          Choose between ready-to-plate 35g–60g clam-shell punnets or living uncut 10&times;20" trays so your brigade can snip living greens right at the pass.
+          Choose between ready-to-plate 35g&ndash;60g clam-shell punnets or living uncut 10&times;20" trays so your brigade can snip living greens right at the pass.
         </p>
+      </div>
+    </div>
+
+    <!-- Daily Dawn Harvest & Island Dispatch Timeline -->
+    <div id="dispatch-timeline" class="dispatch-timeline-wrap">
+      <div class="dispatch-timeline-hdr">
+        <div>
+          <span class="eyebrow-badge" style="margin-bottom: 8px;">Cold-Chain Logistics</span>
+          <h3 style="font-family: var(--font-serif); font-size: 1.85rem; color: var(--text-ivory);">
+            Daily Fiji Harvest &amp; Island Dispatch Schedule
+          </h3>
+        </div>
+        <span class="harvest-pill">Same-Day Chilled Van (2&deg;C&ndash;4&deg;C)</span>
+      </div>
+
+      <div class="dispatch-timeline">
+        <div class="timeline-step">
+          <span class="timeline-time">05:00 AM</span>
+          <h4>Dawn Harvest</h4>
+          <p>Precision hand-cutting at peak turgor in our Nadi foothills grow rooms.</p>
+        </div>
+        <div class="timeline-step">
+          <span class="timeline-time">06:30 AM</span>
+          <h4>Hydro-Cool &amp; Pack</h4>
+          <p>Chilled to 3&deg;C, sealed in ventilated chef punnets with moisture pads or live tray crates.</p>
+        </div>
+        <div class="timeline-step">
+          <span class="timeline-time">07:30 AM</span>
+          <h4>Nadi &amp; Denarau</h4>
+          <p>Direct kitchen-door drop to Nadi, Martintar, Denarau Island resorts &amp; Superyachts.</p>
+        </div>
+        <div class="timeline-step">
+          <span class="timeline-time">09:30 AM+</span>
+          <h4>Islands, Coral Coast &amp; Suva</h4>
+          <p>Port Denarau ferry/water-taxi handoffs for Mamanucas &amp; Yasawas, plus Coral Coast &amp; Suva freight.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -323,7 +469,7 @@
         Request a Complimentary Chef's Tasting Box or Wholesale Quote
       </h2>
       <p style="color: var(--text-muted); margin-bottom: 28px; font-size: 1.02rem;">
-        Whether you helm an island resort kitchen in the Mamanucas, a fine-dining table in Denarau or Suva, or provision superyachts at Port Denarau Marina—we tailor standing weekly harvests to your menu.
+        Whether you helm an island resort kitchen in the Mamanucas, a fine-dining table in Denarau or Suva, or provision superyachts at Port Denarau Marina&mdash;we tailor standing weekly harvests to your menu.
       </p>
 
       <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 24px; margin-bottom: 24px;">
@@ -341,7 +487,7 @@
       <div style="padding: 20px; border-radius: var(--radius-md); border: 1px dashed var(--gold); background: rgba(212, 163, 89, 0.06);">
         <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">Need Immediate Provisioning?</strong>
         <p style="font-size: 0.88rem; color: var(--text-muted);">
-          Message our Chef Dispatch Desk on WhatsApp at <strong>+679 998 4210</strong> or email <strong>orders@chefsgardenfiji.com</strong> for same-day Nadi &amp; Denarau stock availability.
+          Message our Chef Dispatch Desk on WhatsApp at <a href="https://wa.me/6799984210" target="_blank" rel="noopener" style="color: #6bf0a4; text-decoration: underline;"><strong>+679 998 4210</strong></a> or email <a href="mailto:orders@chefsgardenfiji.com" style="color: var(--gold-light); text-decoration: underline;"><strong>orders@chefsgardenfiji.com</strong></a> for same-day Nadi &amp; Denarau stock availability.
         </p>
       </div>
     </div>
@@ -354,32 +500,41 @@
         Select varieties in the catalog above using <strong>"+ Inquiry Tray"</strong> or complete your kitchen details below.
       </p>
 
-      <form method="post" action="{% url 'catalog:home' %}#wholesale-inquiry">
+      <form method="post" action="{% url 'catalog:home' %}#wholesale-inquiry" novalidate>
         {% csrf_token %}
+        {% if inquiry_form.non_field_errors %}
+          <div class="field-error-box">{{ inquiry_form.non_field_errors }}</div>
+        {% endif %}
+
         <div class="form-grid-2">
           <div class="form-group">
             <label for="{{ inquiry_form.chef_name.id_for_label }}">Chef / Contact Name *</label>
             {{ inquiry_form.chef_name }}
+            {% if inquiry_form.chef_name.errors %}<div class="field-error">{{ inquiry_form.chef_name.errors|striptags }}</div>{% endif %}
           </div>
           <div class="form-group">
             <label for="{{ inquiry_form.role_title.id_for_label }}">Culinary Role / Title *</label>
             {{ inquiry_form.role_title }}
+            {% if inquiry_form.role_title.errors %}<div class="field-error">{{ inquiry_form.role_title.errors|striptags }}</div>{% endif %}
           </div>
         </div>
 
         <div class="form-group">
           <label for="{{ inquiry_form.establishment_name.id_for_label }}">Resort, Restaurant, or Superyacht Name *</label>
           {{ inquiry_form.establishment_name }}
+          {% if inquiry_form.establishment_name.errors %}<div class="field-error">{{ inquiry_form.establishment_name.errors|striptags }}</div>{% endif %}
         </div>
 
         <div class="form-grid-2">
           <div class="form-group">
             <label for="{{ inquiry_form.email.id_for_label }}">Email Address *</label>
             {{ inquiry_form.email }}
+            {% if inquiry_form.email.errors %}<div class="field-error">{{ inquiry_form.email.errors|striptags }}</div>{% endif %}
           </div>
           <div class="form-group">
             <label for="{{ inquiry_form.phone_whatsapp.id_for_label }}">Phone / WhatsApp (+679) *</label>
             {{ inquiry_form.phone_whatsapp }}
+            {% if inquiry_form.phone_whatsapp.errors %}<div class="field-error">{{ inquiry_form.phone_whatsapp.errors|striptags }}</div>{% endif %}
           </div>
         </div>
 
@@ -387,56 +542,55 @@
           <div class="form-group">
             <label for="{{ inquiry_form.region.id_for_label }}">Fiji Delivery Region *</label>
             {{ inquiry_form.region }}
+            {% if inquiry_form.region.errors %}<div class="field-error">{{ inquiry_form.region.errors|striptags }}</div>{% endif %}
           </div>
           <div class="form-group">
             <label for="{{ inquiry_form.inquiry_type.id_for_label }}">Program Interest *</label>
             {{ inquiry_form.inquiry_type }}
+            {% if inquiry_form.inquiry_type.errors %}<div class="field-error">{{ inquiry_form.inquiry_type.errors|striptags }}</div>{% endif %}
           </div>
         </div>
 
         <div class="form-group">
           <label for="id_selected_varieties_summary">Selected Microgreen Varieties (Auto-synced from Inquiry Tray)</label>
           {{ inquiry_form.selected_varieties_summary }}
+          {% if inquiry_form.selected_varieties_summary.errors %}<div class="field-error">{{ inquiry_form.selected_varieties_summary.errors|striptags }}</div>{% endif %}
         </div>
 
         <div class="form-grid-2">
           <div class="form-group">
             <label for="{{ inquiry_form.estimated_weekly_volume.id_for_label }}">Est. Weekly Volume</label>
             {{ inquiry_form.estimated_weekly_volume }}
+            {% if inquiry_form.estimated_weekly_volume.errors %}<div class="field-error">{{ inquiry_form.estimated_weekly_volume.errors|striptags }}</div>{% endif %}
           </div>
           <div class="form-group">
             <label for="{{ inquiry_form.preferred_delivery_days.id_for_label }}">Preferred Harvest / Delivery Days</label>
             {{ inquiry_form.preferred_delivery_days }}
+            {% if inquiry_form.preferred_delivery_days.errors %}<div class="field-error">{{ inquiry_form.preferred_delivery_days.errors|striptags }}</div>{% endif %}
           </div>
         </div>
 
         <div class="form-group">
           <label for="{{ inquiry_form.culinary_notes.id_for_label }}">Menu Notes / Custom Grow Requests</label>
           {{ inquiry_form.culinary_notes }}
+          {% if inquiry_form.culinary_notes.errors %}<div class="field-error">{{ inquiry_form.culinary_notes.errors|striptags }}</div>{% endif %}
         </div>
 
-        <button type="submit" class="btn btn-gold" style="width: 100%; padding: 14px; font-size: 1rem;">
-          Submit Wholesale Inquiry / Request Tasting Box
-        </button>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <button type="submit" class="btn btn-gold" style="flex: 1.4; padding: 14px; font-size: 0.98rem;">
+            Submit Wholesale Inquiry / Request Tasting Box
+          </button>
+          <button type="button" id="btn-whatsapp-inquiry" class="btn btn-emerald" style="flex: 1; padding: 14px; font-size: 0.95rem;">
+            Send via WhatsApp
+          </button>
+        </div>
       </form>
     </div>
   </div>
 </section>
 
-<!-- Floating Chef's Inquiry Tray -->
-<div id="chef-tray-bar" class="chef-tray-bar">
-  <span id="tray-count-badge" class="tray-count-badge">0</span>
-  <div>
-    <strong style="display: block; font-size: 0.88rem; color: var(--text-ivory);">Chef's Inquiry Tray</strong>
-    <span id="tray-names-preview" style="font-size: 0.78rem; color: var(--gold-light);"></span>
-  </div>
-  <a href="#wholesale-inquiry" class="btn btn-gold btn-sm">
-    Proceed to Quote / Sample Box &rarr;
-  </a>
-</div>
-
 <!-- Quick Culinary Spec Sheet Modal -->
-<div id="spec-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+<div id="spec-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-name">
   <div class="modal-card">
     <button type="button" id="spec-modal-close" class="modal-close" aria-label="Close modal">&times;</button>
     <div class="modal-grid">
@@ -488,7 +642,10 @@
           </div>
         </div>
 
-        <div style="display: flex; gap: 12px; margin-top: 14px;">
+        <div style="display: flex; gap: 12px; margin-top: 14px; flex-wrap: wrap;">
+          <button type="button" id="modal-tray-btn" class="btn btn-emerald btn-sm" style="flex: 1;">
+            + Inquiry Tray
+          </button>
           <a id="modal-detail-link" href="#" class="btn btn-gold btn-sm" style="flex: 1;">
             Open Full Culinary Datasheet
           </a>

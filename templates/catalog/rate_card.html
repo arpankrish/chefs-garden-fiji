@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block title %}Wholesale FJD Rate Card &amp; Grow Schedule | Chefs Garden Fiji{% endblock %}
+{% block og_title %}Chefs Garden Fiji — Wholesale FJD Rate Card{% endblock %}
+
+{% block content %}
+<section class="section-block" style="padding-top: 48px;">
+  <div class="container">
+    <div class="rate-card-header no-print">
+      <a href="{% url 'catalog:home' %}#catalog" class="btn btn-outline btn-sm">
+        &larr; Back to Chef's Catalog
+      </a>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button type="button" class="btn btn-gold btn-sm" onclick="window.print()">
+          Print / Save Rate Card PDF
+        </button>
+        <a href="https://wa.me/6799984210" target="_blank" rel="noopener" class="btn btn-emerald btn-sm">
+          WhatsApp Chef Desk (+679 998 4210)
+        </a>
+      </div>
+    </div>
+
+    <div class="rate-card-sheet">
+      <div class="rate-card-banner">
+        <div>
+          <div class="eyebrow-badge" style="margin-bottom: 10px;">Wholesale Brigade Guide &bull; FJD ($)</div>
+          <h1 style="font-family: var(--font-serif); font-size: 2.5rem; line-height: 1.1; margin-bottom: 6px;">
+            Chefs Garden Fiji &mdash; Wholesale Rate Card
+          </h1>
+          <p style="color: var(--text-muted); font-size: 0.94rem;">
+            5:00 AM Dawn Harvest in Nadi &bull; Same-day chilled delivery to Denarau, Mamanuca &amp; Yasawa transfers, Coral Coast &amp; Suva.
+          </p>
+        </div>
+        <div class="rate-card-meta">
+          <div><strong>Active Varieties:</strong> {{ total_varieties_count }}</div>
+          <div><strong>Chef Desk:</strong> +679 998 4210 (WhatsApp)</div>
+          <div><strong>Orders:</strong> orders@chefsgardenfiji.com</div>
+          <div><strong>Storage:</strong> Unwashed 2&deg;C&ndash;4&deg;C</div>
+        </div>
+      </div>
+
+      <div class="studio-table-wrap" style="margin-bottom: 24px;">
+        <table class="studio-table rate-card-table">
+          <thead>
+            <tr>
+              <th>Variety &amp; Botanical Name</th>
+              <th>Category</th>
+              <th>Flavor Profile &amp; Intensity</th>
+              <th>Grow / Shelf</th>
+              <th>Availability</th>
+              <th>Chef Punnet (FJD)</th>
+              <th>Live 10&times;20" Tray (FJD)</th>
+              <th class="no-print">Tray</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in varieties %}
+              <tr>
+                <td>
+                  <a href="{% url 'catalog:variety_detail' item.slug %}" style="font-weight: 700; color: var(--text-ivory); display: block;">
+                    {{ item.name }}
+                  </a>
+                  {% if item.scientific_name %}
+                    <span style="font-size: 0.78rem; font-style: italic; color: var(--text-muted);">{{ item.scientific_name }}</span>
+                  {% endif %}
+                </td>
+                <td>{{ item.category.name|default:"Signature" }}</td>
+                <td style="max-width: 260px;">
+                  <div style="font-size: 0.84rem;">{{ item.flavor_profile }}</div>
+                  <div style="font-size: 0.75rem; color: var(--gold-light); margin-top: 2px;">{{ item.get_intensity_level_display }}</div>
+                </td>
+                <td style="font-family: var(--font-mono); font-size: 0.82rem; white-space: nowrap;">
+                  {{ item.grow_cycle_days }}d grow / {{ item.shelf_life_days }}d shelf
+                </td>
+                <td>
+                  <span class="status-badge status-{{ item.availability_status }}" style="font-size: 0.68rem;">
+                    {{ item.get_availability_status_display }}
+                  </span>
+                </td>
+                <td style="font-family: var(--font-mono); color: var(--gold-light); font-weight: 700; white-space: nowrap;">
+                  ${{ item.price_punnet_fjd }}
+                  <div style="font-size: 0.7rem; font-weight: 400; color: var(--text-muted);">{{ item.punnet_weight_grams }}</div>
+                </td>
+                <td style="font-family: var(--font-mono); color: var(--gold-light); font-weight: 700; white-space: nowrap;">
+                  {% if item.price_tray_fjd %}
+                    ${{ item.price_tray_fjd }}
+                    <div style="font-size: 0.7rem; font-weight: 400; color: var(--text-muted);">{{ item.tray_size_label }}</div>
+                  {% else %}
+                    POA
+                  {% endif %}
+                </td>
+                <td class="no-print">
+                  <button
+                    type="button"
+                    class="btn btn-emerald btn-sm js-toggle-tray"
+                    data-slug="{{ item.slug }}"
+                    data-name="{{ item.name }}"
+                    data-punnet="{{ item.price_punnet_fjd }}"
+                    data-tray="{{ item.price_tray_fjd|default:'48.00' }}"
+                  >
+                    + Inquiry Tray
+                  </button>
+                </td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="8" style="text-align: center; color: var(--text-muted);">No active varieties found.</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="rate-card-footer-notes">
+        <div>
+          <strong style="color: var(--gold-light);">Standing Resort &amp; Superyacht Programs:</strong>
+          Custom weekly harvest allocations (Tuesday &amp; Friday or daily dawn cut) qualify for standing-order contract pricing. Reserve bespoke 10&times;20" shelves 10&ndash;16 days ahead for custom degustation menus.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

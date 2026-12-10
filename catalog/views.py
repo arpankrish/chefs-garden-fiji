@@ -86,6 +86,17 @@ def variety_detail_view(request, slug):
     return render(request, 'catalog/variety_detail.html', context)
 
 
+def rate_card_view(request):
+    categories = Category.objects.all()
+    varieties = Microgreen.objects.filter(is_active=True).select_related('category')
+    context = {
+        'categories': categories,
+        'varieties': varieties,
+        'total_varieties_count': varieties.count(),
+    }
+    return render(request, 'catalog/rate_card.html', context)
+
+
 @user_passes_test(is_staff_user, login_url='/admin/login/')
 def studio_dashboard_view(request):
     varieties = Microgreen.objects.select_related('category').all()
