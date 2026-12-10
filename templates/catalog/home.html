@@ -204,7 +204,7 @@
     <div class="catalog-grid" id="catalog-grid">
       {% for item in varieties %}
         <article
-          class="variety-card reveal-on-scroll"
+          class="variety-card reveal-on-scroll{% if item.availability_status == 'UNAVAILABLE' %} is-unavailable{% endif %}"
           data-category="{{ item.category.slug|default:'uncategorized' }}"
           data-availability="{{ item.availability_status }}"
           data-intensity="{{ item.intensity_level }}"
@@ -417,7 +417,7 @@
         </div>
         <h3>Live Trays or Chef Punnets</h3>
         <p>
-          Choose between ready-to-plate 35g&ndash;60g clam-shell punnets or living uncut 10&times;20" trays so your brigade can snip living greens right at the pass.
+          Choose between ready-to-plate 90g chef clam-shell punnets or living uncut 10&times;20" trays so your brigade can snip living greens right at the pass.
         </p>
       </div>
     </div>
@@ -487,7 +487,7 @@
       <div class="provisioning-callout">
         <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">Need Immediate Provisioning?</strong>
         <p style="font-size: 0.88rem; color: var(--text-muted);">
-          Message our Chef Dispatch Desk on WhatsApp at <a href="https://wa.me/6799984210" target="_blank" rel="noopener" style="color: #6bf0a4; text-decoration: underline;"><strong>+679 998 4210</strong></a> or email <a href="mailto:orders@chefsgardenfiji.com" style="color: var(--gold-light); text-decoration: underline;"><strong>orders@chefsgardenfiji.com</strong></a> for same-day Nadi &amp; Denarau stock availability.
+          Message our Chef Dispatch Desk on WhatsApp at <a href="https://wa.me/6792313512" target="_blank" rel="noopener" style="color: #6bf0a4; text-decoration: underline;"><strong>+679 231 3512</strong></a> or email <a href="mailto:orders@chefsgardenfiji.com" style="color: var(--gold-light); text-decoration: underline;"><strong>orders@chefsgardenfiji.com</strong></a> for same-day Nadi &amp; Denarau stock availability.
         </p>
       </div>
     </div>

@@ -36,6 +36,7 @@ class Microgreen(models.Model):
         GROW_TO_ORDER = 'GROW_TO_ORDER', 'Grow-to-Order (Custom Harvest)'
         LIMITED = 'LIMITED', 'Limited Weekly Batch'
         SEASONAL = 'SEASONAL', 'Seasonal / Chef Inquiry Only'
+        UNAVAILABLE = 'UNAVAILABLE', 'Temporarily Unavailable'
 
     class Intensity(models.IntegerChoices):
         DELICATE = 1, '1 — Delicate & Subtle'
@@ -125,7 +126,7 @@ class Microgreen(models.Model):
     )
     punnet_weight_grams = models.CharField(
         max_length=80,
-        default="40g Chef Clam-Shell Punnet",
+        default="90g Chef Clam-Shell Punnet",
         help_text="Standard punnet size/weight specification."
     )
     price_tray_fjd = models.DecimalField(

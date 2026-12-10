@@ -1,6 +1,6 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import user_passes_test
-from django.db.models import Q
+from django.db.models import Case, IntegerField, Q, Value, When
 from django.shortcuts import get_object_or_404, redirect, render
 from .forms import MicrogreenStudioForm, WholesaleInquiryForm
 from .models import Category, Microgreen, WholesaleInquiry
@@ -10,9 +10,26 @@ def is_staff_user(user):
     return user.is_authenticated and user.is_staff
 
 
+def order_by_availability(queryset):
+    """Place currently available varieties first and temporarily unavailable ones at the bottom."""
+    return queryset.annotate(
+        availability_rank=Case(
+            When(availability_status=Microgreen.Availability.AVAILABLE, then=Value(0)),
+            When(availability_status=Microgreen.Availability.LIMITED, then=Value(1)),
+            When(availability_status=Microgreen.Availability.GROW_TO_ORDER, then=Value(2)),
+            When(availability_status=Microgreen.Availability.SEASONAL, then=Value(3)),
+            When(availability_status=Microgreen.Availability.UNAVAILABLE, then=Value(4)),
+            default=Value(5),
+            output_field=IntegerField(),
+        )
+    ).order_by('availability_rank', 'display_order', '-is_featured', 'name')
+
+
 def home_view(request):
     categories = Category.objects.all()
-    varieties = Microgreen.objects.filter(is_active=True).select_related('category').prefetch_related('gallery_images')
+    varieties = order_by_availability(
+        Microgreen.objects.filter(is_active=True).select_related('category').prefetch_related('gallery_images')
+    )
 
     # Optional server-side filtering if query params are passed
     selected_category = request.GET.get('category', '').strip()
@@ -33,7 +50,13 @@ def home_view(request):
             Q(culinary_pairings__icontains=search_query)
         )
 
-    featured_varieties = Microgreen.objects.filter(is_active=True, is_featured=True).select_related('category')[:4]
+    featured_varieties = order_by_availability(
+        Microgreen.objects.filter(
+            is_active=True,
+            is_featured=True,
+            availability_status=Microgreen.Availability.AVAILABLE,
+        ).select_related('category')
+    )[:4]
 
     if request.method == 'POST':
         inquiry_form = WholesaleInquiryForm(request.POST)
@@ -53,7 +76,7 @@ def home_view(request):
         initial_variety = request.GET.get('variety', '')
         initial_data = {}
         if initial_variety:
-            initial_data['selected_varieties_summary'] = f"• {initial_variety} (40g Punnet / Live Tray)"
+            initial_data['selected_varieties_summary'] = f"• {initial_variety} (90g Punnet / Live Tray)"
         inquiry_form = WholesaleInquiryForm(initial=initial_data)
 
     context = {
@@ -75,9 +98,11 @@ def variety_detail_view(request, slug):
         Microgreen.objects.select_related('category').prefetch_related('gallery_images'),
         slug=slug
     )
-    related_varieties = Microgreen.objects.filter(
-        is_active=True
-    ).exclude(pk=variety.pk).select_related('category')[:3]
+    related_varieties = order_by_availability(
+        Microgreen.objects.filter(
+            is_active=True
+        ).exclude(pk=variety.pk).select_related('category')
+    )[:3]
 
     context = {
         'variety': variety,
@@ -88,7 +113,9 @@ def variety_detail_view(request, slug):
 
 def rate_card_view(request):
     categories = Category.objects.all()
-    varieties = Microgreen.objects.filter(is_active=True).select_related('category')
+    varieties = order_by_availability(
+        Microgreen.objects.filter(is_active=True).select_related('category')
+    )
     context = {
         'categories': categories,
         'varieties': varieties,
@@ -99,7 +126,7 @@ def rate_card_view(request):
 
 @user_passes_test(is_staff_user, login_url='/admin/login/')
 def studio_dashboard_view(request):
-    varieties = Microgreen.objects.select_related('category').all()
+    varieties = order_by_availability(Microgreen.objects.select_related('category').all())
     categories = Category.objects.all()
     inquiries = WholesaleInquiry.objects.all()[:25]
     form = MicrogreenStudioForm()

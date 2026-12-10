@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
   const TRAY_STORAGE_KEY = 'cgf_inquiry_tray_v1';
-  const WHATSAPP_NUMBER = '6799984210';
+  const WHATSAPP_NUMBER = '6792313512';
 
   // 1. Mobile Navigation Drawer
   const menuToggleBtn = document.getElementById('mobile-menu-toggle');

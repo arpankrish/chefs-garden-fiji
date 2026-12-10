@@ -14,8 +14,8 @@
         <button type="button" class="btn btn-gold btn-sm" onclick="window.print()">
           Print / Save Rate Card PDF
         </button>
-        <a href="https://wa.me/6799984210" target="_blank" rel="noopener" class="btn btn-emerald btn-sm">
-          WhatsApp Chef Desk (+679 998 4210)
+        <a href="https://wa.me/6792313512" target="_blank" rel="noopener" class="btn btn-emerald btn-sm">
+          WhatsApp Chef Desk (+679 231 3512)
         </a>
       </div>
     </div>
@@ -33,7 +33,7 @@
         </div>
         <div class="rate-card-meta">
           <div><strong>Active Varieties:</strong> {{ total_varieties_count }}</div>
-          <div><strong>Chef Desk:</strong> +679 998 4210 (WhatsApp)</div>
+          <div><strong>Chef Desk:</strong> +679 231 3512 (WhatsApp)</div>
           <div><strong>Orders:</strong> orders@chefsgardenfiji.com</div>
           <div><strong>Storage:</strong> Unwashed 2&deg;C&ndash;4&deg;C</div>
         </div>
@@ -55,7 +55,7 @@
           </thead>
           <tbody>
             {% for item in varieties %}
-              <tr>
+              <tr{% if item.availability_status == 'UNAVAILABLE' %} class="is-unavailable"{% endif %}>
                 <td class="rc-cell-variety">
                   <a href="{% url 'catalog:variety_detail' item.slug %}" style="font-weight: 700; color: var(--text-ivory); display: block;">
                     {{ item.name }}
@@ -103,7 +103,7 @@
                 </td>
               </tr>
             {% empty %}
-              <tr>
+              <tr{% if item.availability_status == 'UNAVAILABLE' %} class="is-unavailable"{% endif %}>
                 <td colspan="8" style="text-align: center; color: var(--text-muted);">No active varieties found.</td>
               </tr>
             {% endfor %}
