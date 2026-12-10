@@ -120,7 +120,7 @@
           Filter by botanical family, flavor intensity, or search by dish pairing. Add varieties directly to your Wholesale Inquiry Tray.
         </p>
       </div>
-      <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+      <div class="catalog-header-meta" style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
         <span style="font-size: 0.85rem; color: var(--text-muted);">
           Showing <strong id="catalog-visible-count" style="color: var(--gold-light);">{{ varieties|length }}</strong> varieties
         </span>
@@ -427,7 +427,7 @@
       <div class="dispatch-timeline-hdr">
         <div>
           <span class="eyebrow-badge" style="margin-bottom: 8px;">Cold-Chain Logistics</span>
-          <h3 style="font-family: var(--font-serif); font-size: 1.85rem; color: var(--text-ivory);">
+          <h3 class="dispatch-timeline-title">
             Daily Fiji Harvest &amp; Island Dispatch Schedule
           </h3>
         </div>
@@ -472,7 +472,7 @@
         Whether you helm an island resort kitchen in the Mamanucas, a fine-dining table in Denarau or Suva, or provision superyachts at Port Denarau Marina&mdash;we tailor standing weekly harvests to your menu.
       </p>
 
-      <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 24px; margin-bottom: 24px;">
+      <div class="tasting-box-card">
         <h4 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--gold-light); margin-bottom: 12px;">
           What's Inside the Complimentary Chef's Tasting Box?
         </h4>
@@ -484,7 +484,7 @@
         </ul>
       </div>
 
-      <div style="padding: 20px; border-radius: var(--radius-md); border: 1px dashed var(--gold); background: rgba(212, 163, 89, 0.06);">
+      <div class="provisioning-callout">
         <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">Need Immediate Provisioning?</strong>
         <p style="font-size: 0.88rem; color: var(--text-muted);">
           Message our Chef Dispatch Desk on WhatsApp at <a href="https://wa.me/6799984210" target="_blank" rel="noopener" style="color: #6bf0a4; text-decoration: underline;"><strong>+679 998 4210</strong></a> or email <a href="mailto:orders@chefsgardenfiji.com" style="color: var(--gold-light); text-decoration: underline;"><strong>orders@chefsgardenfiji.com</strong></a> for same-day Nadi &amp; Denarau stock availability.
@@ -493,7 +493,7 @@
     </div>
 
     <div class="inquiry-form-card">
-      <h3 style="font-family: var(--font-serif); font-size: 1.85rem; margin-bottom: 6px; color: var(--text-ivory);">
+      <h3 class="inquiry-form-title">
         Chef Wholesale &amp; Sample Request
       </h3>
       <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 24px;">
@@ -576,11 +576,11 @@
           {% if inquiry_form.culinary_notes.errors %}<div class="field-error">{{ inquiry_form.culinary_notes.errors|striptags }}</div>{% endif %}
         </div>
 
-        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-          <button type="submit" class="btn btn-gold" style="flex: 1.4; padding: 14px; font-size: 0.98rem;">
+        <div class="inquiry-form-actions">
+          <button type="submit" class="btn btn-gold inquiry-submit-btn">
             Submit Wholesale Inquiry / Request Tasting Box
           </button>
-          <button type="button" id="btn-whatsapp-inquiry" class="btn btn-emerald" style="flex: 1; padding: 14px; font-size: 0.95rem;">
+          <button type="button" id="btn-whatsapp-inquiry" class="btn btn-emerald inquiry-wa-btn">
             Send via WhatsApp
           </button>
         </div>
@@ -599,7 +599,7 @@
       </div>
       <div class="modal-content-col">
         <div id="modal-category" class="card-category"></div>
-        <h3 id="modal-name" style="font-family: var(--font-serif); font-size: 2rem; line-height: 1.15; margin-bottom: 2px;"></h3>
+        <h3 id="modal-name" class="modal-title"></h3>
         <div id="modal-latin" class="card-latin" style="margin-bottom: 14px;"></div>
         <p id="modal-description" style="font-size: 0.92rem; color: #d6e4dc; margin-bottom: 18px;"></p>
 
@@ -642,11 +642,11 @@
           </div>
         </div>
 
-        <div style="display: flex; gap: 12px; margin-top: 14px; flex-wrap: wrap;">
-          <button type="button" id="modal-tray-btn" class="btn btn-emerald btn-sm" style="flex: 1;">
+        <div class="modal-actions">
+          <button type="button" id="modal-tray-btn" class="btn btn-emerald btn-sm">
             + Inquiry Tray
           </button>
-          <a id="modal-detail-link" href="#" class="btn btn-gold btn-sm" style="flex: 1;">
+          <a id="modal-detail-link" href="#" class="btn btn-gold btn-sm">
             Open Full Culinary Datasheet
           </a>
         </div>

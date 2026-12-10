@@ -6,15 +6,31 @@ document.addEventListener('DOMContentLoaded', () => {
   const menuToggleBtn = document.getElementById('mobile-menu-toggle');
   const mobileDrawer = document.getElementById('mobile-nav-drawer');
   if (menuToggleBtn && mobileDrawer) {
-    menuToggleBtn.addEventListener('click', () => {
+    const closeMobileDrawer = () => {
+      mobileDrawer.classList.remove('open');
+      menuToggleBtn.setAttribute('aria-expanded', 'false');
+    };
+    menuToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
       const isOpen = mobileDrawer.classList.toggle('open');
       menuToggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     });
     mobileDrawer.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        mobileDrawer.classList.remove('open');
-        menuToggleBtn.setAttribute('aria-expanded', 'false');
-      });
+      link.addEventListener('click', closeMobileDrawer);
+    });
+    document.addEventListener('click', (e) => {
+      if (
+        mobileDrawer.classList.contains('open') &&
+        !mobileDrawer.contains(e.target) &&
+        !menuToggleBtn.contains(e.target)
+      ) {
+        closeMobileDrawer();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) {
+        closeMobileDrawer();
+      }
     });
   }
 
@@ -229,6 +245,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (trayBar) {
       trayBar.classList.toggle('visible', count > 0);
+      document.body.classList.toggle('has-tray-bar', count > 0);
     }
 
     if (trayWhatsappBtn) {
@@ -377,6 +394,8 @@ document.addEventListener('DOMContentLoaded', () => {
       updateModalTrayButton();
 
       modalBackdrop.classList.add('open');
+      const modalCard = modalBackdrop.querySelector('.modal-card');
+      if (modalCard) modalCard.scrollTop = 0;
       document.body.style.overflow = 'hidden';
     });
   });

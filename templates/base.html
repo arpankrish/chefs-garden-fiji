@@ -14,18 +14,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}?v=20261210-mobile" />
 </head>
 <body>
   <!-- Dawn Harvest Top Ribbon -->
   <div class="top-ribbon no-print">
     <div class="container top-ribbon-inner">
-      <div>
+      <div class="ribbon-harvest">
         <span class="live-pulse"></span>
-        <strong>5:00 AM DAWN HARVEST:</strong> Same-Day Chilled Delivery to Nadi, Port Denarau, Mamanuca Transfers &amp; Coral Coast
+        <strong>5:00 AM DAWN HARVEST:</strong> Same-Day Chilled Delivery<span class="ribbon-desktop-only"> to Nadi, Port Denarau, Mamanuca Transfers &amp; Coral Coast</span>
       </div>
-      <div>
-        <span>Chef Direct Desk: <a href="https://wa.me/6799984210" target="_blank" rel="noopener" style="text-decoration: underline;"><strong>+679 998 4210 (WhatsApp)</strong></a> &bull; Pricing in FJD ($)</span>
+      <div class="ribbon-desk">
+        <span><span class="ribbon-desktop-only">Chef Direct Desk: </span><a href="https://wa.me/6799984210" target="_blank" rel="noopener" style="text-decoration: underline;"><strong>+679 998 4210 (WhatsApp)</strong></a> &bull; <span class="ribbon-desktop-only">Pricing in </span>FJD ($)</span>
       </div>
     </div>
   </div>
@@ -43,7 +43,7 @@
         </div>
         <div class="brand-text">
           <span class="brand-name">Chefs Garden Fiji</span>
-          <span class="brand-sub">Culinary Microgreens &bull; Nadi, Fiji Islands</span>
+          <span class="brand-sub">Culinary Microgreens<span class="brand-sub-extra"> &bull; Nadi, Fiji Islands</span></span>
         </div>
       </a>
 
@@ -70,8 +70,8 @@
         <a href="https://wa.me/6799984210" target="_blank" rel="noopener" class="btn btn-outline btn-sm nav-desktop-only">
           WhatsApp Desk
         </a>
-        <a href="{% url 'catalog:home' %}#wholesale-inquiry" class="btn btn-gold btn-sm">
-          Request Chef Box
+        <a href="{% url 'catalog:home' %}#wholesale-inquiry" class="btn btn-gold btn-sm nav-cta-btn">
+          <span class="nav-cta-long">Request </span>Chef Box
         </a>
         <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -120,7 +120,7 @@
     <div id="chef-tray-bar" class="chef-tray-bar no-print" aria-live="polite">
       <div class="tray-summary-group">
         <span id="tray-count-badge" class="tray-count-badge">0</span>
-        <div>
+        <div class="tray-summary-text">
           <strong style="display: block; font-size: 0.86rem; color: var(--text-ivory);">
             Chef's Inquiry Tray &bull; <span id="tray-subtotal-preview" style="color: var(--gold-light);">$0.00 FJD</span>
           </strong>
@@ -134,8 +134,8 @@
         <a id="tray-whatsapp-btn" href="https://wa.me/6799984210" target="_blank" rel="noopener" class="btn btn-emerald btn-sm">
           WhatsApp Tray
         </a>
-        <a href="{% url 'catalog:home' %}#wholesale-inquiry" class="btn btn-gold btn-sm">
-          Proceed to Quote &rarr;
+        <a href="{% url 'catalog:home' %}#wholesale-inquiry" class="btn btn-gold btn-sm tray-proceed-btn">
+          <span class="tray-proceed-long">Proceed to </span>Quote &rarr;
         </a>
       </div>
     </div>
@@ -209,6 +209,6 @@
     </div>
   </footer>
 
-  <script src="{% static 'js/app.js' %}"></script>
+  <script src="{% static 'js/app.js' %}?v=20261210-mobile"></script>
 </body>
 </html>
