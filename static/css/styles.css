@@ -1078,6 +1078,7 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 18px;
+  width: min(920px, calc(100% - 32px));
   max-width: calc(100% - 24px);
   box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
@@ -1105,7 +1106,8 @@ a {
   display: flex;
   align-items: center;
   gap: 8px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
 }
 
 .chef-tray-bar.visible {
@@ -1146,6 +1148,7 @@ a {
   width: 100%;
   max-height: 90vh;
   overflow-y: auto;
+  overflow-x: hidden;
   box-shadow: var(--shadow-luxury);
   position: relative;
 }
@@ -1166,7 +1169,12 @@ a {
 
 .modal-grid {
   display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+}
+
+.modal-image-col,
+.modal-content-col {
+  min-width: 0;
 }
 
 .modal-image-col img {
@@ -1174,10 +1182,17 @@ a {
   height: 100%;
   min-height: 360px;
   object-fit: cover;
+  display: block;
 }
 
 .modal-content-col {
   padding: 32px;
+}
+
+#modal-punnet-price,
+#modal-tray-price {
+  white-space: normal;
+  word-break: break-word;
 }
 
 /* Studio / Admin Manager Dashboard */
@@ -1483,8 +1498,19 @@ a {
   margin-bottom: 6px;
 }
 
+.rate-card-table th,
+.rate-card-table td {
+  padding: 13px 12px;
+  font-size: 0.85rem;
+}
+
+.rate-card-table .status-badge {
+  display: inline-block;
+  white-space: nowrap;
+}
+
 .rc-cell-flavor {
-  max-width: 260px;
+  max-width: 220px;
 }
 
 .rc-cell-mono {
@@ -1596,7 +1622,13 @@ body.reveal-ready .reveal-on-scroll.is-visible {
   .inquiry-grid,
   .modal-grid,
   .footer-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero-grid > *,
+  .inquiry-grid > *,
+  .modal-grid > *,
+  .footer-grid > * {
+    min-width: 0;
   }
   .nav-links {
     display: none;
