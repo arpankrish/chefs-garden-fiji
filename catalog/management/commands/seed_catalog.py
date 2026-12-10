@@ -96,20 +96,20 @@ class Command(BaseCommand):
                     'display_order': 4,
                 },
                 {
-                    'name': 'Rambo Purple Radish',
+                    'name': 'Green Micro Radish',
                     'scientific_name': 'Raphanus sativus',
-                    'slug': 'rambo-purple-radish',
+                    'slug': 'green-micro-radish',
                     'category': category_map['brassicas-spicy'],
-                    'tagline': 'Deep royal-violet leaves with a bold, clean peppery radish bite and crisp structural crunch.',
+                    'tagline': 'Vibrant emerald-green leaves on crisp white stems with a bold, clean peppery radish bite and structural crunch.',
                     'description': (
-                        'A staple in resort degustation kitchens, our Rambo Purple Radish delivers an immediate burst of fresh daikon-radish '
-                        'spice followed by a clean, nutty finish. Its sturdy royal-purple cotyledons hold up admirably under warm proteins '
+                        'A staple in resort degustation kitchens, our classic Green Micro Radish (Daikon variety) delivers an immediate burst of fresh peppery radish '
+                        'spice followed by a clean, crisp finish. Its sturdy bright-green heart-shaped cotyledons and crunchy white stems hold up admirably under warm proteins '
                         'and citrus vinaigrettes without wilting.'
                     ),
-                    'primary_image': 'products/rambo-purple-radish.jpg',
+                    'primary_image': 'products/green-micro-radish.jpg',
                     'flavor_profile': 'Zesty Peppery Radish, Crisp Brassica Bite, Nutty Undertone',
                     'intensity_level': Microgreen.Intensity.BOLD,
-                    'texture_notes': 'Succulent, snappy stems with firm violet heart-shaped leaves',
+                    'texture_notes': 'Succulent, snappy white stems with firm bright-green heart-shaped leaves',
                     'culinary_pairings': 'Wagyu Beef Carpaccio, Coral Trout Crudo, Smoked Duck Breast, Avocado & Lime Tostadas',
                     'chef_serving_tip': 'Excellent structural garnish that withstands citrus dressings for up to 25 minutes on plated dishes.',
                     'availability_status': Microgreen.Availability.AVAILABLE,
@@ -278,7 +278,7 @@ class Command(BaseCommand):
                 phone_whatsapp="+679 778 1920",
                 region=WholesaleInquiry.Region.MARINA_YACHT,
                 inquiry_type=WholesaleInquiry.InquiryType.SAMPLE_BOX,
-                selected_varieties_summary="• Speckled Pea Tendrils\n• Rambo Purple Radish\n• Red Garnet Amaranth",
+                selected_varieties_summary="• Speckled Pea Tendrils\n• Green Micro Radish\n• Red Garnet Amaranth",
                 estimated_weekly_volume="12 punnets + 2 live trays for 10-day Lau Group charter",
                 preferred_delivery_days="Thursday morning before 8:00 AM dockside",
                 culinary_notes="Requesting a tasting box tomorrow morning prior to owner provisioning.",
