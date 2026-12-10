@@ -1500,17 +1500,19 @@ a {
 
 .rate-card-table th,
 .rate-card-table td {
-  padding: 13px 12px;
-  font-size: 0.85rem;
+  padding: 12px 10px;
+  font-size: 0.83rem;
 }
 
 .rate-card-table .status-badge {
   display: inline-block;
-  white-space: nowrap;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
 }
 
 .rc-cell-flavor {
-  max-width: 220px;
+  max-width: 210px;
 }
 
 .rc-cell-mono {
@@ -1759,7 +1761,7 @@ body.reveal-ready .reveal-on-scroll.is-visible {
   }
   .rate-card-table tr {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 10px 12px;
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
@@ -1769,6 +1771,7 @@ body.reveal-ready .reveal-on-scroll.is-visible {
   }
   .rate-card-table td {
     display: block;
+    min-width: 0;
     padding: 0;
     border: none;
     font-size: 0.86rem;
@@ -1800,8 +1803,14 @@ body.reveal-ready .reveal-on-scroll.is-visible {
     font-size: 1.35rem;
     line-height: 1.15;
   }
+  .rate-card-table td[data-label="Category"],
   .rate-card-table td.rc-cell-flavor {
     grid-column: 1 / -1;
+  }
+  .rate-card-table td.rc-cell-status .status-badge {
+    text-align: left;
+    max-width: 100%;
+    border-radius: 10px;
   }
   .rate-card-table td.rc-cell-price {
     background: rgba(255, 255, 255, 0.03);
