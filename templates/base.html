@@ -4,17 +4,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{% block title %}Chefs Garden Fiji — Fine Culinary Microgreens & Edible Botanicals{% endblock %}</title>
-  <meta name="description" content="Fiji's premier culinary microgreens grower supplying executive chefs, island resorts, fine-dining restaurants, and superyachts across Nadi, Denarau, Mamanucas, Coral Coast & Suva." />
+  <title>{% block title %}Chefs Garden Fiji — Fresh Microgreens Supplier in Nadi, Denarau &amp; Fiji{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Fresh culinary microgreens grown daily in Nadi, Fiji. Order 90g chef punnets &amp; live 10x10&quot; trays of micro radish, pea tendrils, and wasabi mustard with same-day chilled delivery to Denarau, Mamanucas, Coral Coast &amp; Suva.{% endblock %}" />
+  <meta name="robots" content="{% block meta_robots %}index, follow, max-image-preview:large, max-snippet:-1{% endblock %}" />
   <meta name="theme-color" content="#07140e" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="{% block og_title %}Chefs Garden Fiji — Precision Culinary Microgreens{% endblock %}" />
-  <meta property="og:description" content="5:00 AM dawn-harvested microgreens, shoots, and aromatic herbs in Nadi, Fiji. Same-day chilled dispatch to Denarau, Mamanuca & Yasawa resorts, Coral Coast, and Suva." />
+  <meta name="geo.region" content="FJ-W" />
+  <meta name="geo.placename" content="Nadi, Fiji" />
+  <link rel="canonical" href="{% block canonical_url %}https://www.chefsgardenfiji.com{{ request.path }}{% endblock %}" />
+  <meta property="og:site_name" content="Chefs Garden Fiji" />
+  <meta property="og:locale" content="en_FJ" />
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}" />
+  <meta property="og:url" content="https://www.chefsgardenfiji.com{{ request.path }}" />
+  <meta property="og:title" content="{% block og_title %}Chefs Garden Fiji — Fresh Microgreens in Nadi, Denarau &amp; Fiji{% endblock %}" />
+  <meta property="og:description" content="{% block og_description %}5:00 AM dawn-harvested microgreens in Nadi, Fiji. Same-day chilled delivery to Denarau, Mamanuca &amp; Yasawa resorts, Coral Coast &amp; Suva.{% endblock %}" />
+  <meta property="og:image" content="{% block og_image %}https://www.chefsgardenfiji.com/media/site/hero-microgreens.jpg{% endblock %}" />
+  <meta property="og:image:alt" content="{% block og_image_alt %}Fresh culinary microgreens harvested at dawn in Nadi by Chefs Garden Fiji{% endblock %}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{% block twitter_title %}Chefs Garden Fiji — Fresh Microgreens Supplier Fiji{% endblock %}" />
+  <meta name="twitter:description" content="{% block twitter_description %}Dawn-harvested 90g chef punnets &amp; live 10x10&quot; trays delivered chilled across Nadi, Denarau, Mamanucas, Coral Coast &amp; Suva.{% endblock %}" />
+  <meta name="twitter:image" content="{% block twitter_image %}https://www.chefsgardenfiji.com/media/site/hero-microgreens.jpg{% endblock %}" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d2118' stroke='%23d4a359' stroke-width='3'/%3E%3Cpath d='M32 50V26M32 34c-10 0-16-7-16-17 9 0 16 6 16 17zm0-6c10 0 16-7 16-17-9 0-16 6-16 17z' fill='none' stroke='%23e8c488' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{% static 'css/styles.css' %}?v=20261211-tray10x10" />
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}?v=20261211-seo" />
+  {% block extra_head %}{% endblock %}
 </head>
 <body>
   <!-- Dawn Harvest Top Ribbon -->
@@ -209,6 +223,6 @@
     </div>
   </footer>
 
-  <script src="{% static 'js/app.js' %}?v=20261211-tray10x10"></script>
+  <script src="{% static 'js/app.js' %}?v=20261211-seo"></script>
 </body>
 </html>

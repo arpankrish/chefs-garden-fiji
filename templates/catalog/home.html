@@ -1,5 +1,9 @@
 {% extends 'base.html' %}
 
+{% block extra_head %}
+<script type="application/ld+json">{{ structured_data_json|safe }}</script>
+{% endblock %}
+
 {% block content %}
 <!-- Hero Section -->
 <section class="hero-section">
@@ -9,7 +13,7 @@
         <span>&#10022; Cultivated in Nadi for Fiji's Finest Kitchens</span>
       </div>
       <h1 class="hero-title">
-        Living Culinary Architecture for <span>Executive Chefs.</span>
+        Fresh Culinary Microgreens for <span>Fiji's Finest Chefs.</span>
       </h1>
       <p class="hero-lead">
         From electric-magenta Red Garnet Amaranth to sinus-clearing Wasabi Mustard and sweet Speckled Pea Tendrils&mdash;harvested at dawn in the Nadi foothills and delivered chilled to island resorts, fine-dining pass tables, and superyachts across Fiji.
@@ -50,7 +54,7 @@
 
     <div class="hero-visual">
       <div class="hero-image-frame">
-        <img src="/media/site/hero-microgreens.jpg" alt="Chefs Garden Fiji Fresh Microgreens on Volcanic Basalt" />
+        <img src="/media/site/hero-microgreens.jpg" alt="Fresh culinary microgreens harvested at dawn in Nadi by Chefs Garden Fiji" width="1376" height="768" fetchpriority="high" decoding="async" />
       </div>
       <div class="hero-floating-card">
         <h4>Live 10&times;10" Trays &amp; Chef Punnets</h4>
@@ -217,9 +221,9 @@
           <div class="card-media">
             <a href="{% url 'catalog:variety_detail' item.slug %}" style="display:block;width:100%;height:100%;">
               {% if item.primary_image %}
-                <img src="{{ item.primary_image.url }}" alt="{{ item.name }}" loading="lazy" />
+                <img src="{{ item.primary_image.url }}" alt="{{ item.name }} microgreens grown in Fiji — Chefs Garden Fiji" loading="lazy" decoding="async" />
               {% else %}
-                <img src="/media/site/hero-microgreens.jpg" alt="{{ item.name }}" loading="lazy" />
+                <img src="/media/site/hero-microgreens.jpg" alt="{{ item.name }} microgreens grown in Fiji — Chefs Garden Fiji" loading="lazy" decoding="async" />
               {% endif %}
             </a>
 
@@ -456,6 +460,27 @@
           <p>Port Denarau ferry/water-taxi handoffs for Mamanucas &amp; Yasawas, plus Coral Coast &amp; Suva freight.</p>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- Fiji Microgreens FAQ -->
+<section id="faq" class="section-block" style="border-top: 1px solid var(--border-subtle);">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="eyebrow-badge">Frequently Asked Questions</div>
+        <h2 class="section-title">Microgreens Ordering &amp; Delivery in Fiji</h2>
+      </div>
+    </div>
+
+    <div class="faq-grid">
+      {% for faq in faqs %}
+        <details class="faq-item"{% if forloop.first %} open{% endif %}>
+          <summary class="faq-question">{{ faq.question }}</summary>
+          <p class="faq-answer">{{ faq.answer }}</p>
+        </details>
+      {% endfor %}
     </div>
   </div>
 </section>

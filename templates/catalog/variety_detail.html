@@ -1,7 +1,18 @@
 {% extends 'base.html' %}
 
-{% block title %}{{ variety.name }} — Culinary Datasheet | Chefs Garden Fiji{% endblock %}
+{% block title %}{{ variety.name }} — Microgreens Fiji | Chefs Garden Fiji{% endblock %}
+{% block meta_description %}{{ variety.name }}{% if variety.scientific_name %} ({{ variety.scientific_name }}){% endif %}: {{ variety.tagline }} ${{ variety.price_punnet_fjd }} FJD punnet or ${{ variety.price_tray_fjd|default:'24.00' }} FJD live 10x10&quot; tray — dawn-harvested in Nadi, Fiji.{% endblock %}
+{% block og_type %}product{% endblock %}
 {% block og_title %}{{ variety.name }} — Chefs Garden Fiji{% endblock %}
+{% block og_description %}{{ variety.tagline }}{% endblock %}
+{% block og_image %}{{ canonical_image_url }}{% endblock %}
+{% block og_image_alt %}{{ variety.name }} microgreens grown in Fiji — Chefs Garden Fiji{% endblock %}
+{% block twitter_title %}{{ variety.name }} — Microgreens Fiji | Chefs Garden Fiji{% endblock %}
+{% block twitter_description %}{{ variety.tagline }}{% endblock %}
+{% block twitter_image %}{{ canonical_image_url }}{% endblock %}
+{% block extra_head %}
+<script type="application/ld+json">{{ structured_data_json|safe }}</script>
+{% endblock %}
 
 {% block content %}
 <section class="section-block page-top-section">
@@ -30,9 +41,9 @@
       <div>
         <div class="hero-image-frame" style="aspect-ratio: 4 / 3.5; margin-bottom: 14px;">
           {% if variety.primary_image %}
-            <img id="detail-main-image" src="{{ variety.primary_image.url }}" alt="{{ variety.name }}" />
+            <img id="detail-main-image" src="{{ variety.primary_image.url }}" alt="{{ variety.name }} microgreens grown in Fiji — Chefs Garden Fiji" />
           {% else %}
-            <img id="detail-main-image" src="/media/site/hero-microgreens.jpg" alt="{{ variety.name }}" />
+            <img id="detail-main-image" src="/media/site/hero-microgreens.jpg" alt="{{ variety.name }} microgreens grown in Fiji — Chefs Garden Fiji" />
           {% endif %}
         </div>
         <p id="detail-image-caption" style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 14px; min-height: 1.2em;">
