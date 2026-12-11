@@ -233,7 +233,7 @@ class Command(BaseCommand):
                     'culinary_pairings': 'Sashimi & Nigiri Flights, Seared Wagyu Tataki, Oysters on the Half Shell, Smoked Marlin',
                     'chef_serving_tip': 'Use 3–4 micro-stems per piece of sashimi or oyster to replace grated paste with fresh botanical heat.',
                     'availability_status': Microgreen.Availability.AVAILABLE,
-                    'grow_cycle_days': 9,
+                    'grow_cycle_days': 12,
                     'lead_time_notice': 'Harvested daily at dawn; same-day chilled delivery to Nadi, Denarau & Coral Coast.',
                     'price_punnet_fjd': 14.00,
                     'punnet_weight_grams': '90g Chef Clam-Shell Punnet',
