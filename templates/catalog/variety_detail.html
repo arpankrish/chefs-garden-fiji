@@ -96,7 +96,7 @@
             <span class="price-tier-amount">${{ variety.price_punnet_fjd }} <small>FJD</small></span>
           </div>
           <div class="price-tier">
-            <span class="price-tier-label">{{ variety.tray_size_label|default:"Live 10x20\" Chef Tray" }}</span>
+            <span class="price-tier-label">{{ variety.tray_size_label|default:"Live 10x10\" Chef Tray" }}</span>
             <span class="price-tier-amount">
               {% if variety.price_tray_fjd %}
                 ${{ variety.price_tray_fjd }} <small>FJD</small>
@@ -165,7 +165,7 @@
             data-slug="{{ variety.slug }}"
             data-name="{{ variety.name }}"
             data-punnet="{{ variety.price_punnet_fjd }}"
-            data-tray="{{ variety.price_tray_fjd|default:'48.00' }}"
+            data-tray="{{ variety.price_tray_fjd|default:'24.00' }}"
           >
             + Inquiry Tray
           </button>
@@ -223,7 +223,7 @@
                     <span class="price-tier-amount">${{ rel.price_punnet_fjd }} <small>FJD</small></span>
                   </div>
                   <div class="price-tier">
-                    <span class="price-tier-label">Live Tray</span>
+                    <span class="price-tier-label">Live 10&times;10" Tray</span>
                     <span class="price-tier-amount">
                       {% if rel.price_tray_fjd %}${{ rel.price_tray_fjd }} <small>FJD</small>{% else %}POA{% endif %}
                     </span>
@@ -237,7 +237,7 @@
                     data-slug="{{ rel.slug }}"
                     data-name="{{ rel.name }}"
                     data-punnet="{{ rel.price_punnet_fjd }}"
-                    data-tray="{{ rel.price_tray_fjd|default:'48.00' }}"
+                    data-tray="{{ rel.price_tray_fjd|default:'24.00' }}"
                   >
                     + Inquiry Tray
                   </button>

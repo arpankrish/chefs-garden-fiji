@@ -86,7 +86,7 @@ class MicrogreenAdmin(admin.ModelAdmin):
             )
         }),
         ('4. Packaging Formats & Wholesale Pricing (FJD $)', {
-            'description': 'Set Fijian Dollar (FJD) pricing for chef clam-shell punnets and live 10x20" trays.',
+            'description': 'Set Fijian Dollar (FJD) pricing for chef clam-shell punnets and live 10x10" trays.',
             'fields': (
                 ('price_punnet_fjd', 'punnet_weight_grams'),
                 ('price_tray_fjd', 'tray_size_label'),

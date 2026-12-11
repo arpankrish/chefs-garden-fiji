@@ -49,7 +49,7 @@
               <th>Grow / Shelf</th>
               <th>Availability</th>
               <th>Chef Punnet (FJD)</th>
-              <th>Live 10&times;20" Tray (FJD)</th>
+              <th>Live 10&times;10" Tray (FJD)</th>
               <th class="no-print">Tray</th>
             </tr>
           </thead>
@@ -81,7 +81,7 @@
                   ${{ item.price_punnet_fjd }}
                   <div style="font-size: 0.7rem; font-weight: 400; color: var(--text-muted);">{{ item.punnet_weight_grams }}</div>
                 </td>
-                <td class="rc-cell-price" data-label="Live 10&times;20&quot; Tray (FJD)">
+                <td class="rc-cell-price" data-label="Live 10&times;10&quot; Tray (FJD)">
                   {% if item.price_tray_fjd %}
                     ${{ item.price_tray_fjd }}
                     <div style="font-size: 0.7rem; font-weight: 400; color: var(--text-muted);">{{ item.tray_size_label }}</div>
@@ -96,7 +96,7 @@
                     data-slug="{{ item.slug }}"
                     data-name="{{ item.name }}"
                     data-punnet="{{ item.price_punnet_fjd }}"
-                    data-tray="{{ item.price_tray_fjd|default:'48.00' }}"
+                    data-tray="{{ item.price_tray_fjd|default:'24.00' }}"
                   >
                     + Inquiry Tray
                   </button>
@@ -114,7 +114,7 @@
       <div class="rate-card-footer-notes">
         <div>
           <strong style="color: var(--gold-light);">Standing Resort &amp; Superyacht Programs:</strong>
-          Custom weekly harvest allocations (Tuesday &amp; Friday or daily dawn cut) qualify for standing-order contract pricing. Reserve bespoke 10&times;20" shelves 10&ndash;16 days ahead for custom degustation menus.
+          Custom weekly harvest allocations (Tuesday &amp; Friday or daily dawn cut) qualify for standing-order contract pricing. Reserve bespoke 10&times;10" trays 10&ndash;16 days ahead for custom degustation menus.
         </div>
       </div>
     </div>

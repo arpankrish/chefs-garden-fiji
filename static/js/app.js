@@ -179,7 +179,7 @@ document.addEventListener('DOMContentLoaded', () => {
             trayItems.set(entry.slug, {
               name: entry.name,
               punnetPrice: entry.punnetPrice || '0.00',
-              trayPrice: entry.trayPrice || '48.00',
+              trayPrice: entry.trayPrice || '24.00',
             });
           }
         });
@@ -257,7 +257,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (inquiryTextarea) {
       if (count > 0) {
         const lines = entries.map(
-          (item) => `• ${item.name} — Punnet ($${item.punnetPrice} FJD) / Live Tray ($${item.trayPrice} FJD)`
+          (item) => `• ${item.name} — Punnet ($${item.punnetPrice} FJD) / Live 10x10" Tray ($${item.trayPrice} FJD)`
         );
         inquiryTextarea.value = lines.join('\n');
         trayPopulatedTextarea = true;
@@ -292,7 +292,7 @@ document.addEventListener('DOMContentLoaded', () => {
       trayItems.set(slug, {
         name: name || slug,
         punnetPrice: punnetPrice || '0.00',
-        trayPrice: trayPrice || '48.00',
+        trayPrice: trayPrice || '24.00',
       });
     }
     syncInquiryTray();
@@ -389,7 +389,7 @@ document.addEventListener('DOMContentLoaded', () => {
         slug: trigger.dataset.slug || '',
         name: trigger.dataset.name || '',
         punnetPrice: trigger.dataset.punnetPrice || '0.00',
-        trayPrice: trigger.dataset.trayPrice || '48.00',
+        trayPrice: trigger.dataset.trayPrice || '24.00',
       };
       updateModalTrayButton();
 

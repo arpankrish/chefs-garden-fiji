@@ -53,7 +53,7 @@
         <img src="/media/site/hero-microgreens.jpg" alt="Chefs Garden Fiji Fresh Microgreens on Volcanic Basalt" />
       </div>
       <div class="hero-floating-card">
-        <h4>Live 10&times;20" Trays &amp; Chef Punnets</h4>
+        <h4>Live 10&times;10" Trays &amp; Chef Punnets</h4>
         <p>Harvest tableside for maximum essential oil &amp; structural crunch, or order pre-chilled clam-shell punnets ready for the pass.</p>
       </div>
     </div>
@@ -96,7 +96,7 @@
                 data-slug="{{ feat.slug }}"
                 data-name="{{ feat.name }}"
                 data-punnet="{{ feat.price_punnet_fjd }}"
-                data-tray="{{ feat.price_tray_fjd|default:'48.00' }}"
+                data-tray="{{ feat.price_tray_fjd|default:'24.00' }}"
               >
                 + Inquiry Tray
               </button>
@@ -289,7 +289,7 @@
                 <span class="price-tier-amount">${{ item.price_punnet_fjd }} <small>FJD</small></span>
               </div>
               <div class="price-tier">
-                <span class="price-tier-label">Live 10&times;20" Chef Tray</span>
+                <span class="price-tier-label">Live 10&times;10" Chef Tray</span>
                 <span class="price-tier-amount">
                   {% if item.price_tray_fjd %}
                     ${{ item.price_tray_fjd }} <small>FJD</small>
@@ -322,7 +322,7 @@
                 data-shelf-life="{{ item.shelf_life_days }}"
                 data-punnet-price="{{ item.price_punnet_fjd }}"
                 data-punnet-weight="{{ item.punnet_weight_grams }}"
-                data-tray-price="{{ item.price_tray_fjd|default:'48.00' }}"
+                data-tray-price="{{ item.price_tray_fjd|default:'24.00' }}"
                 data-tray-label="{{ item.tray_size_label }}"
                 data-detail-url="{% url 'catalog:variety_detail' item.slug %}"
               >
@@ -335,7 +335,7 @@
                 data-slug="{{ item.slug }}"
                 data-name="{{ item.name }}"
                 data-punnet="{{ item.price_punnet_fjd }}"
-                data-tray="{{ item.price_tray_fjd|default:'48.00' }}"
+                data-tray="{{ item.price_tray_fjd|default:'24.00' }}"
               >
                 + Inquiry Tray
               </button>
@@ -403,7 +403,7 @@
         </div>
         <h3>Custom Grow-to-Order</h3>
         <p>
-          Designing a new seasonal degustation menu? Reserve dedicated 10&times;20" shelves in our climate-controlled grow room for bespoke herbs, shiso, sorrel, or edible blooms.
+          Designing a new seasonal degustation menu? Reserve dedicated 10&times;10" trays in our climate-controlled grow room for bespoke herbs, shiso, sorrel, or edible blooms.
         </p>
       </div>
 
@@ -417,7 +417,7 @@
         </div>
         <h3>Live Trays or Chef Punnets</h3>
         <p>
-          Choose between ready-to-plate 90g chef clam-shell punnets or living uncut 10&times;20" trays so your brigade can snip living greens right at the pass.
+          Choose between ready-to-plate 90g chef clam-shell punnets or living uncut 10&times;10" trays so your brigade can snip living greens right at the pass.
         </p>
       </div>
     </div>
@@ -637,7 +637,7 @@
             <span id="modal-punnet-price" class="price-tier-amount" style="font-size: 0.92rem;"></span>
           </div>
           <div class="price-tier">
-            <span class="price-tier-label">Live Tray</span>
+            <span class="price-tier-label">Live 10&times;10" Tray</span>
             <span id="modal-tray-price" class="price-tier-amount" style="font-size: 0.92rem;"></span>
           </div>
         </div>

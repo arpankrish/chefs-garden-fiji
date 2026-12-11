@@ -132,15 +132,15 @@ class Microgreen(models.Model):
     price_tray_fjd = models.DecimalField(
         max_digits=7,
         decimal_places=2,
-        default=48.00,
+        default=24.00,
         blank=True,
         null=True,
         verbose_name="Live Chef Tray Price (FJD $)",
-        help_text="Wholesale price for a full live 10x20\" tray in FJD."
+        help_text="Wholesale price for a full live 10x10\" tray in FJD."
     )
     tray_size_label = models.CharField(
         max_length=100,
-        default="Live 10x20\" Shallow Chef Tray (~220g yield)",
+        default="Live 10x10\" Shallow Chef Tray (~110g yield)",
         blank=True,
         help_text="Live tray specification."
     )
