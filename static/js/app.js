@@ -475,4 +475,37 @@ document.addEventListener('DOMContentLoaded', () => {
     );
     revealEls.forEach((el) => observer.observe(el));
   }
+
+  // 9. Google Ads & GA4 Lead Conversion Tracking
+  function trackGtagEvent(name, params) {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', name, params);
+    }
+  }
+
+  const pageParams = new URLSearchParams(window.location.search);
+  if (pageParams.get('inquiry_sent') === '1') {
+    trackGtagEvent('generate_lead', {
+      event_category: 'wholesale_inquiry',
+      event_label: 'Wholesale Form Submit',
+      value: 1,
+      currency: 'FJD',
+    });
+    trackGtagEvent('form_submit', { form_id: 'wholesale-inquiry' });
+    pageParams.delete('inquiry_sent');
+    const cleanedQuery = pageParams.toString();
+    const nextUrl = `${window.location.pathname}${cleanedQuery ? '?' + cleanedQuery : ''}${window.location.hash}`;
+    window.history.replaceState({}, '', nextUrl);
+  }
+
+  document.addEventListener('click', (e) => {
+    const waLink = e.target.closest('a[href*="wa.me/6792313512"], #btn-whatsapp-inquiry');
+    if (waLink) {
+      trackGtagEvent('whatsapp_click', {
+        event_category: 'lead',
+        event_label: 'WhatsApp Chef Desk',
+      });
+      trackGtagEvent('generate_lead', { method: 'whatsapp' });
+    }
+  });
 });

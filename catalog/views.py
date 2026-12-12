@@ -162,7 +162,7 @@ def home_view(request):
                 request,
                 f"Vinaka vakalevu, {inquiry.chef_name}! Your wholesale inquiry for {inquiry.establishment_name} has been received. Our Head Grower will contact you on WhatsApp/Email within 4 hours."
             )
-            return redirect('/#wholesale-inquiry')
+            return redirect('/?inquiry_sent=1#wholesale-inquiry')
         else:
             messages.error(
                 request,
