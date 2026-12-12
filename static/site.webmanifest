@@ -1,0 +1,19 @@
+{
+  "name": "Chefs Garden Fiji",
+  "short_name": "Chefs Garden",
+  "icons": [
+    {
+      "src": "/static/images/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/static/images/logo-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#07140e",
+  "background_color": "#07140e",
+  "display": "standalone"
+}

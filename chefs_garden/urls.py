@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.contrib import admin
+from django.http import FileResponse, Http404
 from django.urls import include, path, re_path
 from django.views.static import serve
 from catalog import views as catalog_views
@@ -17,8 +18,19 @@ def cached_media_serve(request, path, document_root=None):
     return response
 
 
+def favicon_ico_serve(request):
+    """Serve /favicon.ico directly at site root for search engine crawlers."""
+    ico_path = settings.BASE_DIR / 'static' / 'favicon.ico'
+    if not ico_path.exists():
+        raise Http404("favicon.ico not found")
+    response = FileResponse(open(ico_path, 'rb'), content_type='image/x-icon')
+    response['Cache-Control'] = 'public, max-age=604800'
+    return response
+
+
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('favicon.ico', favicon_ico_serve, name='favicon_ico'),
     path('robots.txt', catalog_views.robots_txt_view, name='robots_txt'),
     path('sitemap.xml', catalog_views.sitemap_xml_view, name='sitemap_xml'),
     path('', include('catalog.urls')),

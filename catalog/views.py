@@ -194,6 +194,7 @@ def home_view(request):
                 'url': f"{CANONICAL_BASE}/",
                 'telephone': '+679-231-3512',
                 'email': 'orders@chefsgardenfiji.com',
+                'logo': f"{CANONICAL_BASE}/static/images/logo-512x512.png",
                 'image': f"{CANONICAL_BASE}/media/site/hero-microgreens.jpg",
                 'priceRange': 'FJD $12–$29',
                 'address': {
